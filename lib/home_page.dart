@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'feature_page.dart';
 import 'profile_page.dart';
+import 'pages/api_task_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -282,6 +283,53 @@ class HomePage extends StatelessWidget {
                             builder: (context) => const FeaturePage(
                               initialTab: 'Pengisian KRS Online',
                             ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  const Text(
+                    'Integrasi Data (v1.1)',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+
+                  Card(
+                    elevation: 1,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: ListTile(
+                      leading: CircleAvatar(
+                        backgroundColor: Colors.blue.shade50,
+                        child: const Icon(
+                          Icons.cloud_download,
+                          color: Color(0xFF1565C0),
+                        ),
+                      ),
+                      title: const Text(
+                        'Daftar Tugas dari REST API',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                        ),
+                      ),
+                      subtitle: const Text(
+                        'JSONPlaceholder /todos • Loading, Error & Empty State',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ApiTaskPage(),
                           ),
                         );
                       },
